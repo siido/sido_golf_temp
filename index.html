@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>골프 스윙 템포 메트로놈 | Golf Swing Tempo Metronome</title>
+    <meta name="description" content="프로골퍼들의 스윙 리듬에 맞춘 골프 스윙 템포 메트로놈 - 레디, 스웨이, 셋, 쓰루">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-golf-ball"></i>
+                    골프 스윙 템포
+                </h1>
+                <p class="subtitle">프로골퍼들의 스윙 리듬에 맞춘 메트로놈</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- 메트로놈 컨트롤 패널 -->
+            <section class="metronome-panel">
+                <div class="tempo-display">
+                    <div class="current-phase">
+                        <h2 class="phase-text" id="phaseText">레디</h2>
+                        <div class="phase-indicator">
+                            <div class="phase-dot" id="phaseDot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="tempo-control">
+                        <label for="tempoSlider">템포 (BPM)</label>
+                        <div class="tempo-input-group">
+                            <input type="range" id="tempoSlider" min="60" max="120" value="80" class="tempo-slider">
+                            <input type="number" id="tempoInput" min="60" max="120" value="80" class="tempo-number">
+                            <select id="proGolferSelect" class="pro-golfer-select">
+                                <option value="">프로골퍼 선택</option>
+                                <option value="68">어니 엘스 (68 BPM)</option>
+                                <option value="70">잭 니클라우스 (70 BPM)</option>
+                                <option value="76">타이거 우즈 (76 BPM)</option>
+                                <option value="82">로리 맥길로이 (82 BPM)</option>
+                            </select>
+                        </div>
+                        <div id="proGolferInfo" class="pro-golfer-info" style="display: none;">
+                            <span class="pro-name"></span>
+                            <span class="pro-description"></span>
+                        </div>
+                    </div>
+
+                    <div class="sequence-control">
+                        <label for="sequenceSelect">스윙 시퀀스</label>
+                        <select id="sequenceSelect" class="sequence-select">
+                            <option value="standard">표준 (레디-스웨이-셋-쓰루)</option>
+                            <option value="slow">느린 템포 (레디-스웨이-홀드-셋-쓰루)</option>
+                            <option value="fast">빠른 템포 (레디-스웨이-쓰루)</option>
+                        </select>
+                    </div>
+
+                    <div class="play-controls">
+                        <button id="playBtn" class="btn btn-primary">
+                            <i class="fas fa-play"></i>
+                            시작
+                        </button>
+                        <button id="stopBtn" class="btn btn-secondary" disabled>
+                            <i class="fas fa-stop"></i>
+                            정지
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 시각적 가이드 -->
+            <section class="visual-guide">
+                <h3>스윙 단계별 가이드</h3>
+                <div class="swing-phases">
+                    <div class="phase-card" data-phase="ready">
+                        <div class="phase-icon">
+                            <i class="fas fa-golf-ball"></i>
+                        </div>
+                        <h4>레디 (Ready)</h4>
+                        <p>어드레스 자세로 준비</p>
+                    </div>
+                    <div class="phase-card" data-phase="sway">
+                        <div class="phase-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <h4>스웨이 (Sway)</h4>
+                        <p>백스윙 시작</p>
+                    </div>
+                    <div class="phase-card" data-phase="set">
+                        <div class="phase-icon">
+                            <i class="fas fa-pause"></i>
+                        </div>
+                        <h4>셋 (Set)</h4>
+                        <p>탑에서 잠시 멈춤</p>
+                    </div>
+                    <div class="phase-card" data-phase="through">
+                        <div class="phase-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <h4>쓰루 (Through)</h4>
+                        <p>다운스윙 완료</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 설정 패널 -->
+            <section class="settings-panel">
+                <h3>고급 설정</h3>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="volumeSlider">볼륨</label>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+                    </div>
+                    <div class="setting-item">
+                        <label for="soundSelect">사운드 타입</label>
+                        <div class="sound-control-group">
+                            <select id="soundSelect" class="sound-select">
+                                <option value="beep">비프음</option>
+                                <option value="click">클릭음</option>
+                                <option value="wood">우드음</option>
+                                <option value="scale">상승 음계</option>
+                                <option value="voice">영어 음성 가이드</option>
+                            </select>
+                            <label class="toggle-label">
+                                <input type="checkbox" id="soundEffects" checked class="sound-effects">
+                                <span class="toggle-text">효과음</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="restDuration">휴식 시간 (초)</label>
+                        <input type="number" id="restDuration" min="1" max="10" value="2" class="rest-input">
+                    </div>
+                    <div class="setting-item">
+                        <label for="autoRepeat">자동 반복</label>
+                        <input type="checkbox" id="autoRepeat" checked class="auto-repeat">
+                    </div>
+                    <div class="setting-item">
+                        <label for="backgroundMusicSelect">배경 음악</label>
+                        <select id="backgroundMusicSelect" class="background-music-select">
+                            <option value="none">없음</option>
+                            <option value="classic">클래식</option>
+                            <option value="jazz">재즈</option>
+                            <option value="ambient">앰비언트</option>
+                            <option value="nature">자연음</option>
+                            <option value="electronic">일렉트로닉</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="backgroundMetronome">백그라운드 메트로놈</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="backgroundMetronome" class="background-metronome">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label-text">비트 소리</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 골프 스윙 템포 메트로놈. 프로골퍼들의 스윙 리듬을 연습하세요.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/audio-engine.js"></script>
+    <script src="js/tempo-controller.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
